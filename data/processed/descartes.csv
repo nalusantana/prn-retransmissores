@@ -1,0 +1,4 @@
+teste,no,acao,motivo,total
+T6,R2,descarte_ttl,limite_de_saltos,10
+T6,R4,descarte_ttl,limite_de_saltos,10
+T7,R1,descarte_duplicata,identificador_ja_encaminhado,1

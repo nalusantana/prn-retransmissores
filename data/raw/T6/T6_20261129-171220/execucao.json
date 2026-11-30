@@ -1,0 +1,118 @@
+{
+  "execucao": "T6_20261129-171220",
+  "teste": "T6",
+  "descricao": "TTL inicial 2: as cópias morrem em R2 e R4.",
+  "inicio": "2026-11-29T17:12:20.635-03:00",
+  "fim": "2026-11-29T17:12:45.100-03:00",
+  "parametros": {
+    "leituras": 10,
+    "intervalo_s": 2.0,
+    "ttl_inicial": 2,
+    "pausa_apos": 0,
+    "pausa_segundos": 0.0,
+    "modo": "periodico",
+    "copias": 1,
+    "semente": 42,
+    "temperatura_faixa_c": [
+      24.0,
+      32.0
+    ]
+  },
+  "nos": [
+    "S",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "C"
+  ],
+  "portas": {
+    "S": 9101,
+    "R1": 9102,
+    "R2": 9103,
+    "R3": 9104,
+    "R4": 9105,
+    "C": 9106
+  },
+  "vizinhos": {
+    "S": [
+      "R1",
+      "R3"
+    ],
+    "R1": [
+      "R2"
+    ],
+    "R2": [
+      "C"
+    ],
+    "R3": [
+      "R4"
+    ],
+    "R4": [
+      "C"
+    ],
+    "C": []
+  },
+  "remetentes_aceitos": {
+    "S": [],
+    "R1": [
+      "S"
+    ],
+    "R2": [
+      "R1"
+    ],
+    "R3": [
+      "S"
+    ],
+    "R4": [
+      "R3"
+    ],
+    "C": [
+      "R2",
+      "R4"
+    ]
+  },
+  "interrupcoes": [
+    {
+      "no": "C",
+      "horario": "2026-11-29T17:12:44.697-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    },
+    {
+      "no": "R2",
+      "horario": "2026-11-29T17:12:44.727-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    },
+    {
+      "no": "R4",
+      "horario": "2026-11-29T17:12:44.774-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    },
+    {
+      "no": "R1",
+      "horario": "2026-11-29T17:12:44.882-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    },
+    {
+      "no": "R3",
+      "horario": "2026-11-29T17:12:44.991-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    }
+  ],
+  "ambiente": {
+    "python": "3.11.9",
+    "sistema": "Windows 10",
+    "maquina": "AMD64",
+    "executavel": "C:\\Users\\Ana\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
+  }
+}

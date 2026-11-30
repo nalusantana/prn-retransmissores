@@ -1,0 +1,23 @@
+[17:12:20.930] R2 pronto               motivo=socket_aberto
+[17:12:21.600] R2 recepcao             seq=1 rem=R1 ttl=0 temp=29.1
+[17:12:21.600] R2 descarte_ttl         seq=1 rem=R1 ttl=0 temp=29.1 motivo=limite_de_saltos
+[17:12:23.599] R2 recepcao             seq=2 rem=R1 ttl=0 temp=24.2
+[17:12:23.599] R2 descarte_ttl         seq=2 rem=R1 ttl=0 temp=24.2 motivo=limite_de_saltos
+[17:12:25.602] R2 recepcao             seq=3 rem=R1 ttl=0 temp=26.2
+[17:12:25.603] R2 descarte_ttl         seq=3 rem=R1 ttl=0 temp=26.2 motivo=limite_de_saltos
+[17:12:27.603] R2 recepcao             seq=4 rem=R1 ttl=0 temp=25.8
+[17:12:27.603] R2 descarte_ttl         seq=4 rem=R1 ttl=0 temp=25.8 motivo=limite_de_saltos
+[17:12:29.604] R2 recepcao             seq=5 rem=R1 ttl=0 temp=29.9
+[17:12:29.604] R2 descarte_ttl         seq=5 rem=R1 ttl=0 temp=29.9 motivo=limite_de_saltos
+[17:12:31.604] R2 recepcao             seq=6 rem=R1 ttl=0 temp=29.4
+[17:12:31.605] R2 descarte_ttl         seq=6 rem=R1 ttl=0 temp=29.4 motivo=limite_de_saltos
+[17:12:33.604] R2 recepcao             seq=7 rem=R1 ttl=0 temp=31.1
+[17:12:33.604] R2 descarte_ttl         seq=7 rem=R1 ttl=0 temp=31.1 motivo=limite_de_saltos
+[17:12:35.606] R2 recepcao             seq=8 rem=R1 ttl=0 temp=24.7
+[17:12:35.606] R2 descarte_ttl         seq=8 rem=R1 ttl=0 temp=24.7 motivo=limite_de_saltos
+[17:12:37.606] R2 recepcao             seq=9 rem=R1 ttl=0 temp=27.4
+[17:12:37.606] R2 descarte_ttl         seq=9 rem=R1 ttl=0 temp=27.4 motivo=limite_de_saltos
+[17:12:39.606] R2 recepcao             seq=10 rem=R1 ttl=0 temp=24.2
+[17:12:39.606] R2 descarte_ttl         seq=10 rem=R1 ttl=0 temp=24.2 motivo=limite_de_saltos
+[17:12:44.766] R2 interrupcao          motivo=sinal_de_termino
+[17:12:44.766] R2 encerramento         motivo=interrompido

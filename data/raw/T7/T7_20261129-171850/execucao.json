@@ -1,0 +1,88 @@
+{
+  "execucao": "T7_20261129-171850",
+  "teste": "T7",
+  "descricao": "Pacote repetido: duas cópias da mesma leitura em R1.",
+  "inicio": "2026-11-29T17:18:50.726-03:00",
+  "fim": "2026-11-29T17:18:56.711-03:00",
+  "parametros": {
+    "leituras": 1,
+    "intervalo_s": 2.0,
+    "ttl_inicial": 3,
+    "pausa_apos": 0,
+    "pausa_segundos": 0.0,
+    "modo": "repetido",
+    "copias": 2,
+    "semente": 42,
+    "temperatura_faixa_c": [
+      24.0,
+      32.0
+    ]
+  },
+  "nos": [
+    "S",
+    "R1",
+    "R2",
+    "C"
+  ],
+  "portas": {
+    "S": 9101,
+    "R1": 9102,
+    "R2": 9103,
+    "C": 9106
+  },
+  "vizinhos": {
+    "S": [
+      "R1",
+      "R3"
+    ],
+    "R1": [
+      "R2"
+    ],
+    "R2": [
+      "C"
+    ],
+    "C": []
+  },
+  "remetentes_aceitos": {
+    "S": [],
+    "R1": [
+      "S"
+    ],
+    "R2": [
+      "R1"
+    ],
+    "C": [
+      "R2",
+      "R4"
+    ]
+  },
+  "interrupcoes": [
+    {
+      "no": "C",
+      "horario": "2026-11-29T17:18:56.394-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    },
+    {
+      "no": "R2",
+      "horario": "2026-11-29T17:18:56.492-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    },
+    {
+      "no": "R1",
+      "horario": "2026-11-29T17:18:56.600-03:00",
+      "apos_sequencia": null,
+      "motivo": "fim_do_teste",
+      "metodo": "ctrl_break"
+    }
+  ],
+  "ambiente": {
+    "python": "3.11.9",
+    "sistema": "Windows 10",
+    "maquina": "AMD64",
+    "executavel": "C:\\Users\\Ana\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
+  }
+}

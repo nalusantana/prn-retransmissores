@@ -1,0 +1,43 @@
+[17:09:07.113] C  pronto               motivo=socket_aberto
+[17:09:07.964] C  recepcao             seq=1 rem=R2 ttl=0 temp=29.1
+[17:09:07.964] C  entrega              seq=1 rem=R2 ttl=0 temp=29.1 motivo=primeira_copia_valida
+[17:09:07.964] C  recepcao             seq=1 rem=R4 ttl=0 temp=29.1
+[17:09:07.964] C  duplicata            seq=1 rem=R4 ttl=0 temp=29.1 motivo=identificador_ja_entregue
+[17:09:09.965] C  recepcao             seq=2 rem=R2 ttl=0 temp=24.2
+[17:09:09.965] C  entrega              seq=2 rem=R2 ttl=0 temp=24.2 motivo=primeira_copia_valida
+[17:09:09.965] C  recepcao             seq=2 rem=R4 ttl=0 temp=24.2
+[17:09:09.965] C  duplicata            seq=2 rem=R4 ttl=0 temp=24.2 motivo=identificador_ja_entregue
+[17:09:11.968] C  recepcao             seq=3 rem=R2 ttl=0 temp=26.2
+[17:09:11.968] C  entrega              seq=3 rem=R2 ttl=0 temp=26.2 motivo=primeira_copia_valida
+[17:09:11.968] C  recepcao             seq=3 rem=R4 ttl=0 temp=26.2
+[17:09:11.969] C  duplicata            seq=3 rem=R4 ttl=0 temp=26.2 motivo=identificador_ja_entregue
+[17:09:13.969] C  recepcao             seq=4 rem=R2 ttl=0 temp=25.8
+[17:09:13.969] C  entrega              seq=4 rem=R2 ttl=0 temp=25.8 motivo=primeira_copia_valida
+[17:09:13.969] C  recepcao             seq=4 rem=R4 ttl=0 temp=25.8
+[17:09:13.969] C  duplicata            seq=4 rem=R4 ttl=0 temp=25.8 motivo=identificador_ja_entregue
+[17:09:15.972] C  recepcao             seq=5 rem=R2 ttl=0 temp=29.9
+[17:09:15.972] C  entrega              seq=5 rem=R2 ttl=0 temp=29.9 motivo=primeira_copia_valida
+[17:09:15.972] C  recepcao             seq=5 rem=R4 ttl=0 temp=29.9
+[17:09:15.972] C  duplicata            seq=5 rem=R4 ttl=0 temp=29.9 motivo=identificador_ja_entregue
+[17:09:17.973] C  recepcao             seq=6 rem=R2 ttl=0 temp=29.4
+[17:09:17.973] C  entrega              seq=6 rem=R2 ttl=0 temp=29.4 motivo=primeira_copia_valida
+[17:09:17.973] C  recepcao             seq=6 rem=R4 ttl=0 temp=29.4
+[17:09:17.973] C  duplicata            seq=6 rem=R4 ttl=0 temp=29.4 motivo=identificador_ja_entregue
+[17:09:19.973] C  recepcao             seq=7 rem=R2 ttl=0 temp=31.1
+[17:09:19.973] C  entrega              seq=7 rem=R2 ttl=0 temp=31.1 motivo=primeira_copia_valida
+[17:09:19.973] C  recepcao             seq=7 rem=R4 ttl=0 temp=31.1
+[17:09:19.973] C  duplicata            seq=7 rem=R4 ttl=0 temp=31.1 motivo=identificador_ja_entregue
+[17:09:21.973] C  recepcao             seq=8 rem=R2 ttl=0 temp=24.7
+[17:09:21.973] C  entrega              seq=8 rem=R2 ttl=0 temp=24.7 motivo=primeira_copia_valida
+[17:09:21.973] C  recepcao             seq=8 rem=R4 ttl=0 temp=24.7
+[17:09:21.973] C  duplicata            seq=8 rem=R4 ttl=0 temp=24.7 motivo=identificador_ja_entregue
+[17:09:23.973] C  recepcao             seq=9 rem=R2 ttl=0 temp=27.4
+[17:09:23.973] C  entrega              seq=9 rem=R2 ttl=0 temp=27.4 motivo=primeira_copia_valida
+[17:09:23.973] C  recepcao             seq=9 rem=R4 ttl=0 temp=27.4
+[17:09:23.973] C  duplicata            seq=9 rem=R4 ttl=0 temp=27.4 motivo=identificador_ja_entregue
+[17:09:25.974] C  recepcao             seq=10 rem=R2 ttl=0 temp=24.2
+[17:09:25.974] C  entrega              seq=10 rem=R2 ttl=0 temp=24.2 motivo=primeira_copia_valida
+[17:09:25.975] C  recepcao             seq=10 rem=R4 ttl=0 temp=24.2
+[17:09:25.975] C  duplicata            seq=10 rem=R4 ttl=0 temp=24.2 motivo=identificador_ja_entregue
+[17:09:31.112] C  interrupcao          motivo=sinal_de_termino
+[17:09:31.112] C  encerramento         motivo=interrompido
