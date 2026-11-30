@@ -25,7 +25,7 @@ montagem, a validação e a serialização estão em `src/prn_rede/pacote.py`
 (commit `48591b7`), e o envio/recepção em UDP, com o remetente identificado pela
 porta de origem do datagrama, está em `src/prn_rede/no.py` (commit `b6700a3`).
 
-**Prova.** `tests/test_pacote.py` tem 23 casos: ida e volta da serialização,
+**Prova.** `tests/test_pacote.py` tem 20 casos: ida e volta da serialização,
 campo ausente, `ttl` fracionário, `ttl` booleano, `ttl` negativo, destino
 diferente de `C`, temperatura não numérica. `tests/test_integracao.py` sobe
 processos reais e confere o que chegou.
@@ -180,6 +180,7 @@ ordem que ficou no histórico é a de leitura do código. O que garante a
 equivalência com a sequência sugerida é o cruzamento acima: cada passo tem o
 commit que o introduziu, o teste que o prova e a linha de log que o demonstra.
 
-O primeiro ciclo de desenvolvimento produziu cerca de 3 mil linhas entre código,
-scripts e testes, 854 linhas de documentação e 94 arquivos de dados (logs e
-CSVs); a bateria completa roda em 4,1 min e a suíte de testes em cerca de 5 s.
+A primeira versão funcional produziu cerca de 3 mil linhas entre código, scripts e
+testes, e o repositório fechou com 966 linhas de documentação (README e os cinco
+documentos de `docs/`) e 104 arquivos de dados (logs, CSVs e metadados de
+execução); a bateria completa roda em 4,1 min e a suíte de testes em cerca de 5 s.
