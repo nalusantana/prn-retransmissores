@@ -17,8 +17,7 @@ e continua entregando quando um retransmissor cai.
   deixam logs separados por teste, CSVs de leituras e a tabela de resultados em
   `data/processed/`.
 
-Resultados da última bateria: [`data/processed/relatorio_resultados.md`](data/processed/relatorio_resultados.md).
-Relatório técnico: [`relatorio/relatorio.md`](relatorio/relatorio.md).
+Resultados da última bateria: [`data/processed/resultados.md`](data/processed/resultados.md).
 
 ## Estrutura
 
@@ -36,11 +35,9 @@ prn-retransmissores/
 │   ├── executar_todos.py   # bateria completa + consolidação
 │   ├── consolidar.py       # métricas por teste -> data/processed/
 │   ├── percurso.py         # percurso de uma leitura (tabela Markdown)
-│   ├── exportar_relatorio.py  # relatório Markdown -> HTML A4 (imprimir em PDF)
 │   └── verificar.py        # suíte de testes automatizados
 ├── tests/                  # unittest: pacote, topologia e integração com sockets
 ├── docs/                   # topologia, protocolo e roteiro de apresentação
-├── relatorio/              # relatório técnico (Markdown e HTML para PDF)
 ├── data/
 │   ├── raw/<TESTE>/<AAAAmmdd-HHMMSS>/   # logs, console, entregas.csv, execucao.json
 │   └── processed/                       # CSVs consolidados e tabela de resultados
@@ -185,7 +182,7 @@ python scripts/percurso.py --teste T2 --sequencia 5
 ```
 
 O `consolidar.py` gera `resumo_testes.csv`, `envios_por_no.csv`,
-`descartes.csv`, `entregas_consolidadas.csv` e `relatorio_resultados.md`, com a
+`descartes.csv`, `entregas_consolidadas.csv` e `resultados.md`, com a
 tabela esperado × observado, a conferência do T2 e o percurso de uma leitura. O
 `percurso.py` reconstrói a linha do tempo de qualquer leitura, salto a salto.
 
@@ -200,16 +197,6 @@ A suíte cobre a validação do pacote (campo ausente, tipo errado, TTL negativo
 `bool` em campo inteiro), a regra de repassagem (TTL zero, duplicata
 encaminhada), a topologia (vizinhança, remetentes aceitos, três saltos) e dois
 cenários de integração com processos reais em loopback (T1 e T6).
-
-### 6. Relatório em PDF
-
-```bash
-python scripts/exportar_relatorio.py
-```
-
-O script converte `relatorio/relatorio.md` em `relatorio/relatorio.html`, com CSS
-de impressão em A4. Abra o HTML no navegador e use *Imprimir → Salvar como PDF* —
-não é preciso instalar pandoc nem LaTeX.
 
 ## Formato do pacote
 
@@ -301,7 +288,7 @@ os nós do cenário.
 ## Resultados da última bateria
 
 Execução de 29/11/2026, intervalo de 2 s, semente 42. Tabela completa em
-[`data/processed/relatorio_resultados.md`](data/processed/relatorio_resultados.md);
+[`data/processed/resultados.md`](data/processed/resultados.md);
 CSVs em [`data/processed/`](data/processed).
 
 | Teste | Cenário | Leituras | Únicas em C | Duplicatas | Taxa de entrega |
@@ -330,8 +317,7 @@ do sensor e 60 envios na rede.
 | Envios por nó | `data/processed/envios_por_no.csv` |
 | Descartes por motivo | `data/processed/descartes.csv` |
 | Todas as leituras entregues | `data/processed/entregas_consolidadas.csv` |
-| Tabela de resultados e percurso | `data/processed/relatorio_resultados.md` |
-| Relatório em HTML A4 | `relatorio/relatorio.html` |
+| Tabela de resultados e percurso | `data/processed/resultados.md` |
 
 ## Reprodutibilidade
 
@@ -371,8 +357,8 @@ do sensor e 60 envios na rede.
 - **Curso:** Engenharia de Software — Redes Móveis, IFG Câmpus Inhumas, 2026/2.
 - **Professor:** Rogério Sousa e Silva.
 - **Integrantes:** Ana Luiza Maconi e Bruna Borges da Silva.
-- **Entrega:** 03/12/2026 — repositório e relatório técnico
-  ([`relatorio/relatorio.md`](relatorio/relatorio.md)).
+- **Entrega:** 03/12/2026 — este repositório (a simulação). O relatório técnico é um
+  entregável separado, de responsabilidade da Bruna, e não faz parte deste repositório.
 - **Documentação de apoio:** [`docs/topologia.md`](docs/topologia.md),
   [`docs/protocolo.md`](docs/protocolo.md) e
   [`docs/roteiro_apresentacao.md`](docs/roteiro_apresentacao.md).

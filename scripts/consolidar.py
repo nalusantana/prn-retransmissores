@@ -8,7 +8,7 @@ e produz, em ``data/processed/``:
     envios_por_no.csv            tentativas, envios aceitos e erros por nó
     descartes.csv                descartes por ação e motivo, por nó
     entregas_consolidadas.csv    todas as leituras entregues, com a coluna teste
-    relatorio_resultados.md      tabela esperado x observado, conferência e percurso
+    resultados.md                tabela esperado x observado, conferência e percurso
 
 A conferência da seção 10 do enunciado (T2: 10 leituras únicas, 10 duplicatas,
 40 encaminhamentos, 20 envios do sensor, 60 envios na rede) é recalculada a
@@ -305,9 +305,9 @@ def _tabela(cabecalho: tuple[str, ...], linhas: list[tuple[Any, ...]]) -> str:
     return "\n".join(texto)
 
 
-def escrever_relatorio(dados: dict[str, dict[str, Any]], pasta: Path, sequencia_pedida: int | None = None) -> Path:
-    """Grava ``relatorio_resultados.md`` com a tabela de resultados do trabalho."""
-    caminho = pasta / "relatorio_resultados.md"
+def escrever_resultados(dados: dict[str, dict[str, Any]], pasta: Path, sequencia_pedida: int | None = None) -> Path:
+    """Grava ``resultados.md`` com a tabela de resultados do trabalho."""
+    caminho = pasta / "resultados.md"
     linhas_tabela = []
     for teste, info in dados.items():
         esperado = ESPERADO.get(teste, {})
@@ -512,7 +512,7 @@ def construir_parser() -> argparse.ArgumentParser:
         "--sequencia",
         type=int,
         default=None,
-        help="leitura a reconstruir no relatório (padrão: a do meio do T2)",
+        help="leitura a reconstruir na tabela de resultados (padrão: a do meio do T2)",
     )
     return parser
 
@@ -550,7 +550,7 @@ def principal(argv: list[str] | None = None) -> int:
         escrever_envios_por_no(dados, processed),
         escrever_descartes(dados, processed),
         escrever_entregas(dados, processed),
-        escrever_relatorio(dados, processed, opcoes.sequencia),
+        escrever_resultados(dados, processed, opcoes.sequencia),
     ]
 
     print("==> execuções consolidadas")

@@ -115,7 +115,7 @@ def etapas(
 
     Com ``resumido=True`` ficam só as ações essenciais (geração, recepção,
     encaminhamento, entrega, duplicata e descartes), o que rende uma tabela
-    curta o suficiente para o relatório.
+    curta o suficiente para a tabela de resultados.
     """
     selecionados = da_leitura(carregar_eventos(pasta_execucao), sequencia, origem)
     if resumido:
@@ -146,7 +146,7 @@ def _celula(valor: Any) -> str:
 
 
 def tabela_markdown(linhas: list[dict[str, Any]]) -> str:
-    """Formata as etapas como tabela Markdown, pronta para o relatório."""
+    """Formata as etapas como tabela Markdown, pronta para a documentação."""
     if not linhas:
         return "_(nenhum evento encontrado para esta leitura)_"
 
