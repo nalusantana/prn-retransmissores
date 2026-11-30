@@ -264,8 +264,15 @@ def esperar_sensor(
     processos: dict[str, subprocess.Popen],
     interrupcoes: list[dict[str, Any]],
     limite: float,
+    espera_transito: float = 1.0,
 ) -> None:
-    """Acompanha o sensor e aplica as falhas previstas durante a pausa."""
+    """Acompanha o sensor e aplica as falhas previstas durante a pausa.
+
+    A ordem do enunciado é: pausar o sensor, **aguardar o processamento das
+    mensagens em trânsito**, desligar os nós indicados e retomar na leitura
+    seguinte. A pausa de 12 s dá a janela; ``espera_transito`` é o intervalo
+    explícito dado ao trânsito antes de derrubar os nós.
+    """
     pausa_atuada = False
     fim = time.monotonic() + limite
 
@@ -277,7 +284,12 @@ def esperar_sensor(
 
         if desligar and not pausa_atuada and contem_acao(pasta, config.SENSOR, config.ACAO_PAUSA_INICIO):
             pausa_atuada = True
-            print(f"--> pausa detectada; desligando {', '.join(desligar)}", flush=True)
+            print(
+                f"--> pausa detectada; aguardando {espera_transito:g}s para o trânsito terminar",
+                flush=True,
+            )
+            time.sleep(espera_transito)
+            print(f"--> desligando {', '.join(desligar)}", flush=True)
             for no in desligar:
                 alvo = processos.get(no)
                 if alvo is None:
@@ -291,6 +303,7 @@ def esperar_sensor(
                         "apos_sequencia": cenario.get("pausa_apos", 0),
                         "motivo": "falha_do_cenario",
                         "metodo": metodo,
+                        "espera_transito_s": espera_transito,
                     }
                 )
                 print(f"    {no} encerrado ({metodo})", flush=True)
@@ -346,6 +359,7 @@ def salvar_execucao(
             "ttl_inicial": cenario.get("ttl_inicial", config.TTL_INICIAL),
             "pausa_apos": cenario.get("pausa_apos", 0),
             "pausa_segundos": cenario.get("pausa_segundos", 0.0),
+            "espera_transito_s": cenario.get("espera_transito", 1.0),
             "modo": cenario.get("modo", "periodico"),
             "copias": cenario.get("copias", 1),
             "semente": cenario.get("semente", config.SEMENTE_PADRAO),
@@ -374,6 +388,7 @@ def executar(teste: str, opcoes: argparse.Namespace) -> int:
     cenario = dict(CENARIOS[teste])
     if opcoes.intervalo is not None:
         cenario["intervalo"] = opcoes.intervalo
+    cenario["espera_transito"] = getattr(opcoes, "espera_transito", 1.0)
 
     base = Path(opcoes.raw).resolve()
     pasta, execucao = criar_execucao(base, teste)
@@ -406,7 +421,16 @@ def executar(teste: str, opcoes: argparse.Namespace) -> int:
         limite = leituras * intervalo + cenario.get("pausa_segundos", 0.0) + opcoes.folga
 
         print(f"--> sensor gerando {leituras} leitura(s) a cada {intervalo:g}s", flush=True)
-        esperar_sensor(pasta, sensor, cenario, desligar, processos, interrupcoes, limite)
+        esperar_sensor(
+            pasta,
+            sensor,
+            cenario,
+            desligar,
+            processos,
+            interrupcoes,
+            limite,
+            cenario.get("espera_transito", 1.0),
+        )
 
         codigo = sensor.poll()
         if codigo not in (0, None):
@@ -480,6 +504,12 @@ def construir_parser() -> argparse.ArgumentParser:
         type=float,
         default=config.TEMPO_DRENO,
         help=f"espera antes de encerrar os receptores (padrão: {config.TEMPO_DRENO})",
+    )
+    parser.add_argument(
+        "--espera-transito",
+        type=float,
+        default=1.0,
+        help="espera do trânsito dentro da pausa, antes de desligar os nós (padrão: 1 s)",
     )
     parser.add_argument(
         "--folga",

@@ -64,6 +64,12 @@ def construir_parser() -> argparse.ArgumentParser:
         help="espera antes de encerrar os receptores (padrão: 5)",
     )
     parser.add_argument(
+        "--espera-transito",
+        type=float,
+        default=1.0,
+        help="espera do trânsito dentro da pausa, antes de desligar os nós (padrão: 1 s)",
+    )
+    parser.add_argument(
         "--sem-consolidar",
         action="store_true",
         help="não roda a consolidação ao final",
@@ -81,7 +87,11 @@ def principal(argv: list[str] | None = None) -> int:
         print()
         print(f"########## {teste} ({indice}/{len(opcoes.testes)}) ##########")
         cenario = SimpleNamespace(
-            raw=opcoes.raw, intervalo=opcoes.intervalo, dreno=opcoes.dreno, folga=60.0
+            raw=opcoes.raw,
+            intervalo=opcoes.intervalo,
+            dreno=opcoes.dreno,
+            folga=60.0,
+            espera_transito=opcoes.espera_transito,
         )
         codigo = executar_teste.executar(teste, cenario)
         if codigo != 0:
