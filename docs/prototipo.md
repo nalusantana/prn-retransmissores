@@ -181,6 +181,6 @@ equivalência com a sequência sugerida é o cruzamento acima: cada passo tem o
 commit que o introduziu, o teste que o prova e a linha de log que o demonstra.
 
 A primeira versão funcional produziu cerca de 3 mil linhas entre código, scripts e
-testes, e o repositório fechou com 966 linhas de documentação (README e os cinco
+testes, e o repositório fechou com 781 linhas de documentação (README e os cinco
 documentos de `docs/`) e 104 arquivos de dados (logs, CSVs e metadados de
 execução); a bateria completa roda em 4,1 min e a suíte de testes em cerca de 5 s.
