@@ -1,0 +1,7 @@
+# Sem dependências externas.
+#
+# O projeto usa apenas a biblioteca padrão do Python 3.11: socket (UDP), json,
+# csv, unittest, argparse e platform. O arquivo existe para deixar explícito que
+# a instalação não precisa de pip install, e para servir de referência de versão.
+#
+# Python 3.11.9 (Windows 11) / Python 3.11+ (Linux) — usado no desenvolvimento.

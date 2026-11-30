@@ -1,0 +1,6 @@
+# Quebras de linha: scripts sempre em LF, para rodar igual no Linux e no Windows
+*.sh text eol=lf
+*.py text eol=lf
+
+# Binários
+*.pdf binary

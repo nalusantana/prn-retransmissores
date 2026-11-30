@@ -1,0 +1,18 @@
+# Cache do Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Ambiente virtual
+.venv/
+
+# stdout do lote de testes (os logs de cada execução são versionados)
+data/raw/lote.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
