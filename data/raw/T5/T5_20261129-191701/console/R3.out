@@ -1,0 +1,93 @@
+[19:17:01.891] R3 pronto               motivo=socket_aberto
+[19:17:02.056] R3 recepcao             seq=1 rem=S ttl=2 temp=29.1
+[19:17:02.056] R3 encaminhamento       seq=1 rem=S ->R4 ttl=1 temp=29.1 motivo=ttl_reduzido
+[19:17:02.056] R3 envio_tentativa      seq=1 rem=R3 ->R4 ttl=1
+[19:17:02.056] R3 envio_aceito         seq=1 rem=R3 ->R4 ttl=1
+[19:17:04.058] R3 recepcao             seq=2 rem=S ttl=2 temp=24.2
+[19:17:04.058] R3 encaminhamento       seq=2 rem=S ->R4 ttl=1 temp=24.2 motivo=ttl_reduzido
+[19:17:04.058] R3 envio_tentativa      seq=2 rem=R3 ->R4 ttl=1
+[19:17:04.058] R3 envio_aceito         seq=2 rem=R3 ->R4 ttl=1
+[19:17:06.059] R3 recepcao             seq=3 rem=S ttl=2 temp=26.2
+[19:17:06.059] R3 encaminhamento       seq=3 rem=S ->R4 ttl=1 temp=26.2 motivo=ttl_reduzido
+[19:17:06.059] R3 envio_tentativa      seq=3 rem=R3 ->R4 ttl=1
+[19:17:06.059] R3 envio_aceito         seq=3 rem=R3 ->R4 ttl=1
+[19:17:08.060] R3 recepcao             seq=4 rem=S ttl=2 temp=25.8
+[19:17:08.060] R3 encaminhamento       seq=4 rem=S ->R4 ttl=1 temp=25.8 motivo=ttl_reduzido
+[19:17:08.060] R3 envio_tentativa      seq=4 rem=R3 ->R4 ttl=1
+[19:17:08.060] R3 envio_aceito         seq=4 rem=R3 ->R4 ttl=1
+[19:17:10.046] R3 recepcao             seq=5 rem=S ttl=2 temp=29.9
+[19:17:10.046] R3 encaminhamento       seq=5 rem=S ->R4 ttl=1 temp=29.9 motivo=ttl_reduzido
+[19:17:10.046] R3 envio_tentativa      seq=5 rem=R3 ->R4 ttl=1
+[19:17:10.046] R3 envio_aceito         seq=5 rem=R3 ->R4 ttl=1
+[19:17:12.047] R3 recepcao             seq=6 rem=S ttl=2 temp=29.4
+[19:17:12.047] R3 encaminhamento       seq=6 rem=S ->R4 ttl=1 temp=29.4 motivo=ttl_reduzido
+[19:17:12.047] R3 envio_tentativa      seq=6 rem=R3 ->R4 ttl=1
+[19:17:12.047] R3 envio_aceito         seq=6 rem=R3 ->R4 ttl=1
+[19:17:14.049] R3 recepcao             seq=7 rem=S ttl=2 temp=31.1
+[19:17:14.049] R3 encaminhamento       seq=7 rem=S ->R4 ttl=1 temp=31.1 motivo=ttl_reduzido
+[19:17:14.049] R3 envio_tentativa      seq=7 rem=R3 ->R4 ttl=1
+[19:17:14.049] R3 envio_aceito         seq=7 rem=R3 ->R4 ttl=1
+[19:17:16.048] R3 recepcao             seq=8 rem=S ttl=2 temp=24.7
+[19:17:16.048] R3 encaminhamento       seq=8 rem=S ->R4 ttl=1 temp=24.7 motivo=ttl_reduzido
+[19:17:16.049] R3 envio_tentativa      seq=8 rem=R3 ->R4 ttl=1
+[19:17:16.049] R3 envio_aceito         seq=8 rem=R3 ->R4 ttl=1
+[19:17:18.051] R3 recepcao             seq=9 rem=S ttl=2 temp=27.4
+[19:17:18.051] R3 encaminhamento       seq=9 rem=S ->R4 ttl=1 temp=27.4 motivo=ttl_reduzido
+[19:17:18.051] R3 envio_tentativa      seq=9 rem=R3 ->R4 ttl=1
+[19:17:18.051] R3 envio_aceito         seq=9 rem=R3 ->R4 ttl=1
+[19:17:20.051] R3 recepcao             seq=10 rem=S ttl=2 temp=24.2
+[19:17:20.052] R3 encaminhamento       seq=10 rem=S ->R4 ttl=1 temp=24.2 motivo=ttl_reduzido
+[19:17:20.052] R3 envio_tentativa      seq=10 rem=R3 ->R4 ttl=1
+[19:17:20.052] R3 envio_aceito         seq=10 rem=R3 ->R4 ttl=1
+[19:17:34.055] R3 recepcao             seq=11 rem=S ttl=2 temp=25.7
+[19:17:34.055] R3 encaminhamento       seq=11 rem=S ->R4 ttl=1 temp=25.7 motivo=ttl_reduzido
+[19:17:34.055] R3 envio_tentativa      seq=11 rem=R3 ->R4 ttl=1
+[19:17:34.055] R3 envio_aceito         seq=11 rem=R3 ->R4 ttl=1
+[19:17:34.055] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:36.055] R3 recepcao             seq=12 rem=S ttl=2 temp=28.0
+[19:17:36.055] R3 encaminhamento       seq=12 rem=S ->R4 ttl=1 temp=28.0 motivo=ttl_reduzido
+[19:17:36.055] R3 envio_tentativa      seq=12 rem=R3 ->R4 ttl=1
+[19:17:36.055] R3 envio_aceito         seq=12 rem=R3 ->R4 ttl=1
+[19:17:36.055] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:38.055] R3 recepcao             seq=13 rem=S ttl=2 temp=24.2
+[19:17:38.055] R3 encaminhamento       seq=13 rem=S ->R4 ttl=1 temp=24.2 motivo=ttl_reduzido
+[19:17:38.055] R3 envio_tentativa      seq=13 rem=R3 ->R4 ttl=1
+[19:17:38.055] R3 envio_aceito         seq=13 rem=R3 ->R4 ttl=1
+[19:17:38.055] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:40.056] R3 recepcao             seq=14 rem=S ttl=2 temp=25.6
+[19:17:40.056] R3 encaminhamento       seq=14 rem=S ->R4 ttl=1 temp=25.6 motivo=ttl_reduzido
+[19:17:40.056] R3 envio_tentativa      seq=14 rem=R3 ->R4 ttl=1
+[19:17:40.056] R3 envio_aceito         seq=14 rem=R3 ->R4 ttl=1
+[19:17:40.056] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:42.056] R3 recepcao             seq=15 rem=S ttl=2 temp=29.2
+[19:17:42.056] R3 encaminhamento       seq=15 rem=S ->R4 ttl=1 temp=29.2 motivo=ttl_reduzido
+[19:17:42.056] R3 envio_tentativa      seq=15 rem=R3 ->R4 ttl=1
+[19:17:42.056] R3 envio_aceito         seq=15 rem=R3 ->R4 ttl=1
+[19:17:42.056] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:44.057] R3 recepcao             seq=16 rem=S ttl=2 temp=28.4
+[19:17:44.057] R3 encaminhamento       seq=16 rem=S ->R4 ttl=1 temp=28.4 motivo=ttl_reduzido
+[19:17:44.057] R3 envio_tentativa      seq=16 rem=R3 ->R4 ttl=1
+[19:17:44.057] R3 envio_aceito         seq=16 rem=R3 ->R4 ttl=1
+[19:17:44.058] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:46.059] R3 recepcao             seq=17 rem=S ttl=2 temp=25.8
+[19:17:46.059] R3 encaminhamento       seq=17 rem=S ->R4 ttl=1 temp=25.8 motivo=ttl_reduzido
+[19:17:46.059] R3 envio_tentativa      seq=17 rem=R3 ->R4 ttl=1
+[19:17:46.059] R3 envio_aceito         seq=17 rem=R3 ->R4 ttl=1
+[19:17:46.059] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:48.060] R3 recepcao             seq=18 rem=S ttl=2 temp=28.7
+[19:17:48.060] R3 encaminhamento       seq=18 rem=S ->R4 ttl=1 temp=28.7 motivo=ttl_reduzido
+[19:17:48.060] R3 envio_tentativa      seq=18 rem=R3 ->R4 ttl=1
+[19:17:48.060] R3 envio_aceito         seq=18 rem=R3 ->R4 ttl=1
+[19:17:48.060] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:50.061] R3 recepcao             seq=19 rem=S ttl=2 temp=30.5
+[19:17:50.061] R3 encaminhamento       seq=19 rem=S ->R4 ttl=1 temp=30.5 motivo=ttl_reduzido
+[19:17:50.061] R3 envio_tentativa      seq=19 rem=R3 ->R4 ttl=1
+[19:17:50.061] R3 envio_aceito         seq=19 rem=R3 ->R4 ttl=1
+[19:17:50.061] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:52.061] R3 recepcao             seq=20 rem=S ttl=2 temp=24.1
+[19:17:52.061] R3 encaminhamento       seq=20 rem=S ->R4 ttl=1 temp=24.1 motivo=ttl_reduzido
+[19:17:52.061] R3 envio_tentativa      seq=20 rem=R3 ->R4 ttl=1
+[19:17:52.061] R3 envio_aceito         seq=20 rem=R3 ->R4 ttl=1
+[19:17:52.061] R3 erro_socket          motivo=destino_inalcancavel
+[19:17:57.424] R3 interrupcao          motivo=sinal_de_termino
+[19:17:57.424] R3 encerramento         motivo=interrompido

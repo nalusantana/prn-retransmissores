@@ -1,0 +1,9 @@
+[19:18:22.525] R1 pronto               motivo=socket_aberto
+[19:18:22.690] R1 recepcao             seq=1 rem=S ttl=2 temp=29.1
+[19:18:22.690] R1 encaminhamento       seq=1 rem=S ->R2 ttl=1 temp=29.1 motivo=ttl_reduzido
+[19:18:22.691] R1 envio_tentativa      seq=1 rem=R1 ->R2 ttl=1
+[19:18:22.691] R1 envio_aceito         seq=1 rem=R1 ->R2 ttl=1
+[19:18:22.691] R1 recepcao             seq=1 rem=S ttl=2 temp=29.1
+[19:18:22.691] R1 descarte_duplicata   seq=1 rem=S ttl=2 temp=29.1 motivo=identificador_ja_encaminhado
+[19:18:28.047] R1 interrupcao          motivo=sinal_de_termino
+[19:18:28.047] R1 encerramento         motivo=interrompido

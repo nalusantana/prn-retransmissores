@@ -1,0 +1,174 @@
+{
+  "execucao": "injecao_20261129-191832",
+  "inicio": "2026-11-29T19:18:32.900181-03:00",
+  "fim": "2026-11-29T19:18:35.662611-03:00",
+  "alvos": [
+    "R1",
+    "R2"
+  ],
+  "portas": {
+    "C": 9106,
+    "R2": 9103,
+    "R1": 9102
+  },
+  "porta_desconhecida": 9191,
+  "espera_s": 1.0,
+  "casos": [
+    {
+      "caso": "json_malformado",
+      "descricao": "datagrama que não decodifica como JSON",
+      "verificacoes": [
+        {
+          "esperado": "R1 descarte_formato (json_invalido)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "nao_e_objeto",
+      "descricao": "JSON válido, mas uma lista em vez de um objeto",
+      "verificacoes": [
+        {
+          "esperado": "R1 descarte_formato (nao_e_objeto)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "campo_ausente",
+      "descricao": "pacote sem o campo temperatura_c",
+      "verificacoes": [
+        {
+          "esperado": "R1 descarte_formato (campo_ausente:temperatura_c)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "ttl_negativo",
+      "descricao": "TTL -1, que o retransmissor precisa recusar",
+      "verificacoes": [
+        {
+          "esperado": "R1 descarte_formato (ttl_negativo)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "ttl_booleano",
+      "descricao": "TTL true (bool é subclasse de int e passaria sem a checagem)",
+      "verificacoes": [
+        {
+          "esperado": "R1 descarte_formato (tipo_invalido:ttl)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "destino_invalido",
+      "descricao": "pacote endereçado a R2, mas o destino tem de ser C",
+      "verificacoes": [
+        {
+          "esperado": "R1 descarte_formato (destino_invalido)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "remetente_fora_da_vizinhanca",
+      "descricao": "R3 existe na rede, mas R2 não aceita pacotes de R3",
+      "verificacoes": [
+        {
+          "esperado": "R2 descarte_remetente (remetente_fora_da_tabela)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "remetente_desconhecido",
+      "descricao": "datagrama vindo de uma porta fora da topologia (9191)",
+      "verificacoes": [
+        {
+          "esperado": "R1 descarte_remetente (remetente_fora_da_tabela)",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    },
+    {
+      "caso": "controle_valido",
+      "descricao": "leitura válida do sensor: a rede continua entregando após o lixo",
+      "verificacoes": [
+        {
+          "esperado": "R1 encaminhamento seq=900",
+          "ok": true,
+          "ocorrencias": 1
+        },
+        {
+          "esperado": "C entrega seq=900",
+          "ok": true,
+          "ocorrencias": 1
+        }
+      ]
+    }
+  ],
+  "envios": [
+    {
+      "caso": "json_malformado",
+      "enviado": true,
+      "detalhe": "16 bytes"
+    },
+    {
+      "caso": "nao_e_objeto",
+      "enviado": true,
+      "detalhe": "9 bytes"
+    },
+    {
+      "caso": "campo_ausente",
+      "enviado": true,
+      "detalhe": "57 bytes"
+    },
+    {
+      "caso": "ttl_negativo",
+      "enviado": true,
+      "detalhe": "81 bytes"
+    },
+    {
+      "caso": "ttl_booleano",
+      "enviado": true,
+      "detalhe": "83 bytes"
+    },
+    {
+      "caso": "destino_invalido",
+      "enviado": true,
+      "detalhe": "81 bytes"
+    },
+    {
+      "caso": "remetente_fora_da_vizinhanca",
+      "enviado": true,
+      "detalhe": "80 bytes"
+    },
+    {
+      "caso": "remetente_desconhecido",
+      "enviado": true,
+      "detalhe": "80 bytes"
+    },
+    {
+      "caso": "controle_valido",
+      "enviado": true,
+      "detalhe": "82 bytes"
+    }
+  ],
+  "conferiu": true,
+  "ambiente": {
+    "python": "3.11.9",
+    "sistema": "nt"
+  }
+}

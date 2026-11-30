@@ -94,19 +94,19 @@ Reconstrução a partir dos logs dos seis nós: **S -> R1 -> R2 -> C  |  S -> R3
 
 | Etapa | Horário | Nó | Ação | Remetente | Próximo | TTL | Temp. (°C) |
 |---|---|---|---|---|---|---|---|
-| 1 | 17:09:17.972 | S | leitura_gerada | — | — | 3 | 29,4 |
-| 2 | 17:09:17.972 | R1 | recepcao | S | — | 2 | 29,4 |
-| 3 | 17:09:17.972 | R3 | recepcao | S | — | 2 | 29,4 |
-| 4 | 17:09:17.972 | R1 | encaminhamento | S | R2 | 1 | 29,4 |
-| 5 | 17:09:17.973 | R2 | recepcao | R1 | — | 1 | 29,4 |
-| 6 | 17:09:17.973 | R3 | encaminhamento | S | R4 | 1 | 29,4 |
-| 7 | 17:09:17.973 | R4 | recepcao | R3 | — | 1 | 29,4 |
-| 8 | 17:09:17.973 | R2 | encaminhamento | R1 | C | 0 | 29,4 |
-| 9 | 17:09:17.973 | R4 | encaminhamento | R3 | C | 0 | 29,4 |
-| 10 | 17:09:17.973 | C | recepcao | R2 | — | 0 | 29,4 |
-| 11 | 17:09:17.973 | C | entrega | R2 | — | 0 | 29,4 |
-| 12 | 17:09:17.973 | C | recepcao | R4 | — | 0 | 29,4 |
-| 13 | 17:09:17.973 | C | duplicata | R4 | — | 0 | 29,4 |
+| 1 | 19:14:54.702 | S | leitura_gerada | — | — | 3 | 29,4 |
+| 2 | 19:14:54.702 | R1 | recepcao | S | — | 2 | 29,4 |
+| 3 | 19:14:54.702 | R3 | recepcao | S | — | 2 | 29,4 |
+| 4 | 19:14:54.702 | R1 | encaminhamento | S | R2 | 1 | 29,4 |
+| 5 | 19:14:54.702 | R2 | recepcao | R1 | — | 1 | 29,4 |
+| 6 | 19:14:54.702 | R3 | encaminhamento | S | R4 | 1 | 29,4 |
+| 7 | 19:14:54.702 | R4 | recepcao | R3 | — | 1 | 29,4 |
+| 8 | 19:14:54.702 | R2 | encaminhamento | R1 | C | 0 | 29,4 |
+| 9 | 19:14:54.702 | R4 | encaminhamento | R3 | C | 0 | 29,4 |
+| 10 | 19:14:54.703 | C | recepcao | R2 | — | 0 | 29,4 |
+| 11 | 19:14:54.703 | C | entrega | R2 | — | 0 | 29,4 |
+| 12 | 19:14:54.703 | C | recepcao | R4 | — | 0 | 29,4 |
+| 13 | 19:14:54.703 | C | duplicata | R4 | — | 0 | 29,4 |
 
 ## Observações
 

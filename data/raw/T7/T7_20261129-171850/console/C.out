@@ -1,5 +1,0 @@
-[17:18:50.864] C  pronto               motivo=socket_aberto
-[17:18:51.352] C  recepcao             seq=1 rem=R2 ttl=0 temp=29.1
-[17:18:51.352] C  entrega              seq=1 rem=R2 ttl=0 temp=29.1 motivo=primeira_copia_valida
-[17:18:56.482] C  interrupcao          motivo=sinal_de_termino
-[17:18:56.482] C  encerramento         motivo=interrompido

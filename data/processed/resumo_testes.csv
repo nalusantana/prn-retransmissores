@@ -1,8 +1,8 @@
 teste,descricao,leituras_geradas,entregues_unicas,duplicatas_C,taxa_entrega_pct,encaminhamentos,envios_sensor,envios_aceitos_total,envios_tentados,envios_com_erro,situacao,execucao
-T1,Um caminho,10,10,0,100.0,20,20,40,40,0,confere,T1_20261129-170843
-T2,Dois caminhos,10,10,10,100.0,40,20,60,60,0,confere,T2_20261129-170906
-T3,Falha de R1,20,20,10,100.0,60,40,100,100,0,confere,T3_20261129-170931
-T4,Falha de R2,20,20,10,100.0,70,40,110,110,0,confere,T4_20261129-171028
-T5,Dois caminhos interrompidos,20,10,10,50.0,60,40,100,100,0,confere,T5_20261129-171124
-T6,TTL insuficiente,10,0,0,0.0,20,20,40,40,0,confere,T6_20261129-171220
-T7,Pacote repetido,1,1,0,100.0,2,2,4,4,0,confere,T7_20261129-171850
+T1,Um caminho,10,10,0,100.0,20,20,40,40,0,confere,T1_20261129-191419
+T2,Dois caminhos,10,10,10,100.0,40,20,60,60,0,confere,T2_20261129-191443
+T3,Falha de R1,20,20,10,100.0,60,40,100,100,0,confere,T3_20261129-191508
+T4,Falha de R2,20,20,10,100.0,70,40,110,110,0,confere,T4_20261129-191604
+T5,Dois caminhos interrompidos,20,10,10,50.0,60,40,100,100,0,confere,T5_20261129-191701
+T6,TTL insuficiente,10,0,0,0.0,20,20,40,40,0,confere,T6_20261129-191757
+T7,Pacote repetido,1,1,0,100.0,2,2,4,4,0,confere,T7_20261129-191822

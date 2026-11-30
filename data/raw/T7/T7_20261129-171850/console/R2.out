@@ -1,7 +1,0 @@
-[17:18:51.023] R2 pronto               motivo=socket_aberto
-[17:18:51.351] R2 recepcao             seq=1 rem=R1 ttl=1 temp=29.1
-[17:18:51.351] R2 encaminhamento       seq=1 rem=R1 ->C ttl=0 temp=29.1 motivo=ttl_reduzido
-[17:18:51.351] R2 envio_tentativa      seq=1 rem=R2 ->C ttl=0
-[17:18:51.352] R2 envio_aceito         seq=1 rem=R2 ->C ttl=0
-[17:18:56.592] R2 interrupcao          motivo=sinal_de_termino
-[17:18:56.592] R2 encerramento         motivo=interrompido

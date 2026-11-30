@@ -1,0 +1,7 @@
+[19:18:22.689] S  pronto               motivo=socket_aberto
+[19:18:22.690] S  leitura_gerada       seq=1 ttl=3 temp=29.1
+[19:18:22.690] S  envio_tentativa      seq=1 rem=S ->R1 ttl=2
+[19:18:22.690] S  envio_aceito         seq=1 rem=S ->R1 ttl=2
+[19:18:22.690] S  envio_tentativa      seq=1 rem=S ->R1 ttl=2
+[19:18:22.690] S  envio_aceito         seq=1 rem=S ->R1 ttl=2
+[19:18:22.690] S  encerramento         motivo=fim_da_execucao

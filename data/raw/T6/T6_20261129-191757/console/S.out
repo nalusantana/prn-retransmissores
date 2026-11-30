@@ -1,0 +1,52 @@
+[19:17:58.425] S  pronto               motivo=socket_aberto
+[19:17:58.425] S  leitura_gerada       seq=1 ttl=2 temp=29.1
+[19:17:58.425] S  envio_tentativa      seq=1 rem=S ->R1 ttl=1
+[19:17:58.426] S  envio_aceito         seq=1 rem=S ->R1 ttl=1
+[19:17:58.426] S  envio_tentativa      seq=1 rem=S ->R3 ttl=1
+[19:17:58.426] S  envio_aceito         seq=1 rem=S ->R3 ttl=1
+[19:18:00.427] S  leitura_gerada       seq=2 ttl=2 temp=24.2
+[19:18:00.427] S  envio_tentativa      seq=2 rem=S ->R1 ttl=1
+[19:18:00.427] S  envio_aceito         seq=2 rem=S ->R1 ttl=1
+[19:18:00.427] S  envio_tentativa      seq=2 rem=S ->R3 ttl=1
+[19:18:00.427] S  envio_aceito         seq=2 rem=S ->R3 ttl=1
+[19:18:02.430] S  leitura_gerada       seq=3 ttl=2 temp=26.2
+[19:18:02.430] S  envio_tentativa      seq=3 rem=S ->R1 ttl=1
+[19:18:02.430] S  envio_aceito         seq=3 rem=S ->R1 ttl=1
+[19:18:02.430] S  envio_tentativa      seq=3 rem=S ->R3 ttl=1
+[19:18:02.430] S  envio_aceito         seq=3 rem=S ->R3 ttl=1
+[19:18:04.430] S  leitura_gerada       seq=4 ttl=2 temp=25.8
+[19:18:04.430] S  envio_tentativa      seq=4 rem=S ->R1 ttl=1
+[19:18:04.430] S  envio_aceito         seq=4 rem=S ->R1 ttl=1
+[19:18:04.430] S  envio_tentativa      seq=4 rem=S ->R3 ttl=1
+[19:18:04.430] S  envio_aceito         seq=4 rem=S ->R3 ttl=1
+[19:18:06.432] S  leitura_gerada       seq=5 ttl=2 temp=29.9
+[19:18:06.432] S  envio_tentativa      seq=5 rem=S ->R1 ttl=1
+[19:18:06.432] S  envio_aceito         seq=5 rem=S ->R1 ttl=1
+[19:18:06.432] S  envio_tentativa      seq=5 rem=S ->R3 ttl=1
+[19:18:06.432] S  envio_aceito         seq=5 rem=S ->R3 ttl=1
+[19:18:08.433] S  leitura_gerada       seq=6 ttl=2 temp=29.4
+[19:18:08.433] S  envio_tentativa      seq=6 rem=S ->R1 ttl=1
+[19:18:08.433] S  envio_aceito         seq=6 rem=S ->R1 ttl=1
+[19:18:08.433] S  envio_tentativa      seq=6 rem=S ->R3 ttl=1
+[19:18:08.433] S  envio_aceito         seq=6 rem=S ->R3 ttl=1
+[19:18:10.434] S  leitura_gerada       seq=7 ttl=2 temp=31.1
+[19:18:10.434] S  envio_tentativa      seq=7 rem=S ->R1 ttl=1
+[19:18:10.435] S  envio_aceito         seq=7 rem=S ->R1 ttl=1
+[19:18:10.435] S  envio_tentativa      seq=7 rem=S ->R3 ttl=1
+[19:18:10.435] S  envio_aceito         seq=7 rem=S ->R3 ttl=1
+[19:18:12.434] S  leitura_gerada       seq=8 ttl=2 temp=24.7
+[19:18:12.434] S  envio_tentativa      seq=8 rem=S ->R1 ttl=1
+[19:18:12.434] S  envio_aceito         seq=8 rem=S ->R1 ttl=1
+[19:18:12.434] S  envio_tentativa      seq=8 rem=S ->R3 ttl=1
+[19:18:12.434] S  envio_aceito         seq=8 rem=S ->R3 ttl=1
+[19:18:14.435] S  leitura_gerada       seq=9 ttl=2 temp=27.4
+[19:18:14.435] S  envio_tentativa      seq=9 rem=S ->R1 ttl=1
+[19:18:14.435] S  envio_aceito         seq=9 rem=S ->R1 ttl=1
+[19:18:14.435] S  envio_tentativa      seq=9 rem=S ->R3 ttl=1
+[19:18:14.435] S  envio_aceito         seq=9 rem=S ->R3 ttl=1
+[19:18:16.435] S  leitura_gerada       seq=10 ttl=2 temp=24.2
+[19:18:16.435] S  envio_tentativa      seq=10 rem=S ->R1 ttl=1
+[19:18:16.435] S  envio_aceito         seq=10 rem=S ->R1 ttl=1
+[19:18:16.435] S  envio_tentativa      seq=10 rem=S ->R3 ttl=1
+[19:18:16.435] S  envio_aceito         seq=10 rem=S ->R3 ttl=1
+[19:18:16.435] S  encerramento         motivo=fim_da_execucao

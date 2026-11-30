@@ -1,0 +1,3 @@
+[19:17:57.601] C  pronto               motivo=socket_aberto
+[19:18:21.586] C  interrupcao          motivo=sinal_de_termino
+[19:18:21.586] C  encerramento         motivo=interrompido

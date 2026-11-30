@@ -1,0 +1,43 @@
+[19:15:08.967] R1 pronto               motivo=socket_aberto
+[19:15:09.297] R1 recepcao             seq=1 rem=S ttl=2 temp=29.1
+[19:15:09.297] R1 encaminhamento       seq=1 rem=S ->R2 ttl=1 temp=29.1 motivo=ttl_reduzido
+[19:15:09.297] R1 envio_tentativa      seq=1 rem=R1 ->R2 ttl=1
+[19:15:09.299] R1 envio_aceito         seq=1 rem=R1 ->R2 ttl=1
+[19:15:11.284] R1 recepcao             seq=2 rem=S ttl=2 temp=24.2
+[19:15:11.284] R1 encaminhamento       seq=2 rem=S ->R2 ttl=1 temp=24.2 motivo=ttl_reduzido
+[19:15:11.284] R1 envio_tentativa      seq=2 rem=R1 ->R2 ttl=1
+[19:15:11.284] R1 envio_aceito         seq=2 rem=R1 ->R2 ttl=1
+[19:15:13.286] R1 recepcao             seq=3 rem=S ttl=2 temp=26.2
+[19:15:13.286] R1 encaminhamento       seq=3 rem=S ->R2 ttl=1 temp=26.2 motivo=ttl_reduzido
+[19:15:13.287] R1 envio_tentativa      seq=3 rem=R1 ->R2 ttl=1
+[19:15:13.287] R1 envio_aceito         seq=3 rem=R1 ->R2 ttl=1
+[19:15:15.287] R1 recepcao             seq=4 rem=S ttl=2 temp=25.8
+[19:15:15.287] R1 encaminhamento       seq=4 rem=S ->R2 ttl=1 temp=25.8 motivo=ttl_reduzido
+[19:15:15.287] R1 envio_tentativa      seq=4 rem=R1 ->R2 ttl=1
+[19:15:15.287] R1 envio_aceito         seq=4 rem=R1 ->R2 ttl=1
+[19:15:17.288] R1 recepcao             seq=5 rem=S ttl=2 temp=29.9
+[19:15:17.288] R1 encaminhamento       seq=5 rem=S ->R2 ttl=1 temp=29.9 motivo=ttl_reduzido
+[19:15:17.288] R1 envio_tentativa      seq=5 rem=R1 ->R2 ttl=1
+[19:15:17.288] R1 envio_aceito         seq=5 rem=R1 ->R2 ttl=1
+[19:15:19.290] R1 recepcao             seq=6 rem=S ttl=2 temp=29.4
+[19:15:19.290] R1 encaminhamento       seq=6 rem=S ->R2 ttl=1 temp=29.4 motivo=ttl_reduzido
+[19:15:19.290] R1 envio_tentativa      seq=6 rem=R1 ->R2 ttl=1
+[19:15:19.291] R1 envio_aceito         seq=6 rem=R1 ->R2 ttl=1
+[19:15:21.291] R1 recepcao             seq=7 rem=S ttl=2 temp=31.1
+[19:15:21.291] R1 encaminhamento       seq=7 rem=S ->R2 ttl=1 temp=31.1 motivo=ttl_reduzido
+[19:15:21.291] R1 envio_tentativa      seq=7 rem=R1 ->R2 ttl=1
+[19:15:21.291] R1 envio_aceito         seq=7 rem=R1 ->R2 ttl=1
+[19:15:23.293] R1 recepcao             seq=8 rem=S ttl=2 temp=24.7
+[19:15:23.294] R1 encaminhamento       seq=8 rem=S ->R2 ttl=1 temp=24.7 motivo=ttl_reduzido
+[19:15:23.294] R1 envio_tentativa      seq=8 rem=R1 ->R2 ttl=1
+[19:15:23.294] R1 envio_aceito         seq=8 rem=R1 ->R2 ttl=1
+[19:15:25.293] R1 recepcao             seq=9 rem=S ttl=2 temp=27.4
+[19:15:25.293] R1 encaminhamento       seq=9 rem=S ->R2 ttl=1 temp=27.4 motivo=ttl_reduzido
+[19:15:25.293] R1 envio_tentativa      seq=9 rem=R1 ->R2 ttl=1
+[19:15:25.293] R1 envio_aceito         seq=9 rem=R1 ->R2 ttl=1
+[19:15:27.294] R1 recepcao             seq=10 rem=S ttl=2 temp=24.2
+[19:15:27.294] R1 encaminhamento       seq=10 rem=S ->R2 ttl=1 temp=24.2 motivo=ttl_reduzido
+[19:15:27.294] R1 envio_tentativa      seq=10 rem=R1 ->R2 ttl=1
+[19:15:27.294] R1 envio_aceito         seq=10 rem=R1 ->R2 ttl=1
+[19:15:28.383] R1 interrupcao          motivo=sinal_de_termino
+[19:15:28.383] R1 encerramento         motivo=interrompido
