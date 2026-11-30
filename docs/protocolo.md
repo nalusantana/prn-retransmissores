@@ -55,6 +55,14 @@ A ordem das verificações segue a seção 5 do enunciado:
 - **retransmissor:** remetente permitido → formato/validação → duplicata → TTL;
 - **coletor:** formato/validação → remetente `R2` ou `R4` → duplicata.
 
+Os cenários T1 a T7 só usam tráfego legítimo e, por isso, não registram
+`descarte_formato` nem `descarte_remetente`. Essa evidência vem de
+`python scripts/injetor.py`, que envia cada caso inválido — JSON malformado,
+objeto de outro tipo, campo ausente, TTL negativo, TTL booleano, destino errado,
+remetente fora da vizinhança e remetente de porta desconhecida — e confere no log
+de cada nó qual motivo foi registrado, terminando com um controle positivo (uma
+leitura válida que ainda percorre `R1 → R2 → C`).
+
 ## Regra de TTL
 
 | Evento | TTL recebido | Ação |

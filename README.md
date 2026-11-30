@@ -34,10 +34,11 @@ prn-retransmissores/
 │   ├── executar_teste.py   # sobe os processos e executa um cenário (T1..T7)
 │   ├── executar_todos.py   # bateria completa + consolidação
 │   ├── consolidar.py       # métricas por teste -> data/processed/
+│   ├── injetor.py          # pacotes inválidos -> descartes de validação
 │   ├── percurso.py         # percurso de uma leitura (tabela Markdown)
 │   └── verificar.py        # suíte de testes automatizados
 ├── tests/                  # unittest: pacote, topologia e integração com sockets
-├── docs/                   # topologia, protocolo e roteiro de apresentação
+├── docs/                   # planejamento, topologia, protocolo e roteiro
 ├── data/
 │   ├── raw/<TESTE>/<AAAAmmdd-HHMMSS>/   # logs, console, entregas.csv, execucao.json
 │   └── processed/                       # CSVs consolidados e tabela de resultados
@@ -198,6 +199,34 @@ A suíte cobre a validação do pacote (campo ausente, tipo errado, TTL negativo
 encaminhada), a topologia (vizinhança, remetentes aceitos, três saltos) e dois
 cenários de integração com processos reais em loopback (T1 e T6).
 
+### 6. Injeção de pacotes inválidos
+
+Os testes T1 a T7 usam só tráfego legítimo, então não produzem
+`descarte_formato` nem `descarte_remetente`. O injetor cobre essa lacuna: sobe
+`C`, `R2` e `R1`, envia casos inválidos e **confere no log de cada nó** qual
+descarte foi registrado.
+
+```bash
+python scripts/injetor.py
+python scripts/injetor.py --listar     # lista os nove casos
+```
+
+Casos: JSON malformado, JSON que não é objeto, campo ausente, TTL negativo, TTL
+booleano, destino diferente de `C`, remetente fora da vizinhança (`R3` → `R2`) e
+remetente de porta fora da topologia. O último caso é um **controle positivo**:
+uma leitura válida que percorre `R1 → R2 → C`, provando que a rede continua
+entregando depois de receber lixo. Situação esperada na saída:
+
+```
+    ok  json_malformado              R1 descarte_formato (json_invalido)
+    ok  remetente_fora_da_vizinhanca R2 descarte_remetente (remetente_fora_da_tabela)
+    ok  controle_valido              C entrega seq=900
+```
+
+A execução fica em `data/raw/injecao/<AAAAmmdd-HHMMSS>/` com `logs/`,
+`console/` e `injecao.json`; o código de saída é 1 se alguma expectativa não
+aparecer. Rode com a bateria parada — as portas são as mesmas.
+
 ## Formato do pacote
 
 O pacote é um objeto JSON, o menor formato que preserva os cinco campos pedidos:
@@ -318,6 +347,7 @@ do sensor e 60 envios na rede.
 | Descartes por motivo | `data/processed/descartes.csv` |
 | Todas as leituras entregues | `data/processed/entregas_consolidadas.csv` |
 | Tabela de resultados e percurso | `data/processed/resultados.md` |
+| Injeção de pacotes inválidos | `data/raw/injecao/<execucao>/injecao.json` |
 
 ## Reprodutibilidade
 
@@ -359,7 +389,8 @@ do sensor e 60 envios na rede.
 - **Integrantes:** Ana Luiza Maconi e Bruna Borges da Silva.
 - **Entrega:** 03/12/2026 — este repositório (a simulação). O relatório técnico é um
   entregável separado, de responsabilidade da Bruna, e não faz parte deste repositório.
-- **Documentação de apoio:** [`docs/topologia.md`](docs/topologia.md),
+- **Documentação de apoio:** [`docs/planejamento.md`](docs/planejamento.md),
+  [`docs/topologia.md`](docs/topologia.md),
   [`docs/protocolo.md`](docs/protocolo.md) e
   [`docs/roteiro_apresentacao.md`](docs/roteiro_apresentacao.md).
 
