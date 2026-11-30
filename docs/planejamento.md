@@ -1,7 +1,7 @@
 # Planejamento
 
 Registro da etapa **Planejamento** da seção 12 do enunciado: definir portas,
-vizinhos, campos e divisão de tarefas — antes de escrever código. O que está
+vizinhos, campos e parâmetros — antes de escrever código. O que está
 aqui foi a decisão tomada; o efeito no código aparece em
 [`src/prn_rede/config.py`](../src/prn_rede/config.py), e as regras em detalhe
 estão em [`protocolo.md`](protocolo.md) e [`topologia.md`](topologia.md).
@@ -28,7 +28,7 @@ conectividade permitida definida por uma tabela de vizinhos.
 Decisões:
 
 - faixa contígua de seis portas, na mesma ordem em que os nós aparecem na
-  topologia, para conferir rapidamente com `netstat` durante a demonstração;
+  topologia, para conferir rapidamente com `netstat`;
 - a **mesma porta** serve para envio e recepção, como pede o enunciado — é o que
   permite identificar o remetente do salto pelo endereço e porta de origem;
 - endereço `127.0.0.1`: a emulação não usa rádio, todos os processos ficam na
@@ -72,7 +72,7 @@ Decisões:
 
 Decisões:
 
-- **JSON** como formato: legível no log e na demonstração, e serialização da
+- **JSON** como formato: legível no log, e serialização da
   biblioteca padrão (o projeto não tem dependência externa);
 - **sem campo de caminho nem de salto**: o caminho é reconstruído depois, a
   partir dos logs de cada nó (ver `scripts/percurso.py`);
@@ -108,25 +108,14 @@ data/raw/<TESTE>/<AAAAmmdd-HHMMSS>/
 Cada teste começa com processos e conjuntos de identificadores reiniciados, em
 pasta própria, e a sequência recomeça em 1.
 
-## 7 Divisão de tarefas
-
-| Integrante | Frente | Entregas |
-|---|---|---|
-| Ana Luiza Maconi | simulação | programa dos seis papéis, TTL e validação, controle de duplicatas, orquestração dos testes, consolidação dos resultados, repositório e demonstração ao vivo |
-| Bruna Borges da Silva | documentação | relatório técnico (usando os números de `data/processed/`), apoio na apresentação |
-
-Os dois integram a mesma rede na apresentação: o enunciado pede que cada
-integrante saiba executar os testes e explicar o código, então a divisão acima é
-de responsabilidade principal, não de exclusividade.
-
-## 8 Etapas
+## 7 Etapas
 
 | Etapa | O que foi definido | Situação |
 |---|---|---|
-| Planejamento | portas, vizinhos, campos, parâmetros e divisão de tarefas (este documento) | concluído |
+| Planejamento | portas, vizinhos, campos e parâmetros (este documento) | concluído |
 | Protótipo | caminho de três saltos `S → R1 → R2 → C`, conferido nos logs (T1 e teste de integração) | concluído |
 | Validação | segundo caminho, deduplicação, TTL, validação de remetente e bateria T1–T7 | concluído |
-| Entrega | repositório publicado e demonstração em 03/12/2026 | pendente |
+| Entrega | repositório publicado em 03/12/2026 | pendente |
 
 ## 9 Decisões técnicas e justificativa
 
@@ -147,6 +136,6 @@ de responsabilidade principal, não de exclusividade.
 | porta ocupada por outro processo | `PRN_PORTA_BASE` desloca a faixa; o nó falha com mensagem clara |
 | nó que não sobe durante um teste | o orquestrador espera o evento `pronto` e aborta o cenário com mensagem explícita |
 | processo órfão ao fim do teste | duração de segurança de 900 s nos receptores e encerramento explícito no orquestrador |
-| envio aceito interpretado como entrega | logs separam `envio_aceito` de `recepcao`; o relatório e a apresentação usam essa distinção |
+| envio aceito interpretado como entrega | logs separam `envio_aceito` de `recepcao`; os logs usam essa distinção |
 | resultado diferente entre execuções | semente fixa e comparação esperado × observado na consolidação |
 | perda de evidência do desenvolvimento | logs, CSVs e `execucao.json` de cada teste versionados no repositório |

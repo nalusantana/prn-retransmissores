@@ -91,7 +91,7 @@ python scripts/executar_todos.py
 ```
 
 Cerca de 5 minutos com o intervalo padrão de 2 s. Ao final o próprio lote roda a
-consolidação. Para uma demonstração rápida, `--intervalo 0.5`.
+consolidação. Para uma execução mais rápida, `--intervalo 0.5`.
 
 ### 3. Consolidar os resultados
 
@@ -113,7 +113,7 @@ python scripts/injetor.py
 Injeta os casos inválidos, confere o descarte no log de cada nó e termina com um
 controle positivo. Rode com a bateria parada — as portas são as mesmas.
 
-### 5. Demonstração manual, um terminal por nó
+### 5. Execução manual, um terminal por nó
 
 ```bash
 export PYTHONPATH=src          # Windows (PowerShell): $env:PYTHONPATH = "src"
@@ -169,11 +169,10 @@ décima.
 
 ## Documentação
 
-- [`docs/planejamento.md`](docs/planejamento.md) — portas, vizinhos, campos e divisão de tarefas
+- [`docs/planejamento.md`](docs/planejamento.md) — portas, vizinhos, campos e parâmetros
 - [`docs/prototipo.md`](docs/prototipo.md) — os marcos do desenvolvimento com commits, testes e logs
 - [`docs/topologia.md`](docs/topologia.md) — diagrama, vizinhança e efeito de cada falha
 - [`docs/protocolo.md`](docs/protocolo.md) — validação, TTL, duplicatas e ações de log
-- [`docs/roteiro_apresentacao.md`](docs/roteiro_apresentacao.md) — roteiro da demonstração
 - [`data/processed/resultados.md`](data/processed/resultados.md) — tabela de resultados da última bateria
 
 ## Licença

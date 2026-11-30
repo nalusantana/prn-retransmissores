@@ -11,7 +11,7 @@ testes com falha (T3, T4 e T5) têm 20 leituras e uma pausa de 12 s.
 Uso:
     python scripts/executar_todos.py
     python scripts/executar_todos.py --testes T1 T2 T7
-    python scripts/executar_todos.py --intervalo 0.5      # demonstração rápida
+    python scripts/executar_todos.py --intervalo 0.5      # execução rápida
     python scripts/executar_todos.py --sem-consolidar
 """
 

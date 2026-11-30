@@ -13,7 +13,7 @@ servir de evidência do desenvolvimento, e não de narrativa.
 | 2. Caminho de três saltos | vizinhança `S → R1 → R2 → C`, TTL reduzido a cada salto | `src/prn_rede/no.py`, `tests/test_integracao.py`, log de `R1`, `R2` e `C` no T1 |
 | 3. Segundo caminho e deduplicação | `R3` e `R4` ativos, identificador `(origem, sequencia)` e descarte de repetição | `src/prn_rede/config.py`, log de `C` no T2 e de `R1` no T7 |
 | 4. TTL, remetentes e descartes | TTL inicial, descarte por limite de saltos, validação de remetente e de formato | `src/prn_rede/pacote.py`, `scripts/injetor.py`, logs do T6 e da injeção |
-| 5. Testes, números e demonstração | orquestração T1–T7, consolidação, percurso e roteiro da apresentação | `scripts/`, `data/processed/`, `docs/roteiro_apresentacao.md` |
+| 5. Testes e números | orquestração T1–T7, consolidação e suíte automatizada | `scripts/`, `data/processed/` |
 
 Os trechos de log citados abaixo foram copiados das execuções versionadas em
 `data/raw/`; o horário foi omitido para caber na linha.
@@ -120,7 +120,7 @@ Injeção — formato e remetente:
  "motivo": "remetente_fora_da_tabela"}
 ```
 
-## Marco 5 — testes, números e demonstração
+## Marco 5 — testes e números
 
 **Peça entregue.** Orquestração dos sete cenários com pausa, falha e espera do
 trânsito (`scripts/executar_teste.py`, commits `49ecf08` e `847e39e`;
@@ -128,7 +128,7 @@ trânsito (`scripts/executar_teste.py`, commits `49ecf08` e `847e39e`;
 envios por nó, descartes por motivo e reconstrução de percurso
 (`scripts/consolidar.py` e `scripts/percurso.py`, commit `5c170c6`); suíte de 35
 testes com `scripts/verificar.py` (commit `3089918`); execuções versionadas
-(commit `6e64cc7`) e o roteiro da apresentação (commit `03db62e`).
+(commit `6e64cc7`).
 
 **Prova.** `data/processed/resumo_testes.csv` traz uma linha por teste com a
 coluna `situacao`; as sete estão em `confere`. `data/processed/resultados.md`

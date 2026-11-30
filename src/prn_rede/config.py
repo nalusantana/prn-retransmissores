@@ -37,7 +37,7 @@ ENDERECO = "127.0.0.1"
 
 PORTA_BASE = int(os.environ.get("PRN_PORTA_BASE", "9101"))
 
-# Porta UDP fixa por nó, sempre na mesma faixa para facilitar a demonstração.
+# Porta UDP fixa por nó, sempre na mesma faixa, para facilitar a conferência.
 PORTAS = {no: PORTA_BASE + indice for indice, no in enumerate(NOS)}
 
 # Caminho inverso (porta -> nome) usado para identificar o remetente do salto.

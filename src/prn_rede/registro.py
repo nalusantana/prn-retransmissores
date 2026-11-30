@@ -162,7 +162,7 @@ class Registro:
 
     # -- console ------------------------------------------------------------
     def _formatar(self, linha: dict[str, Any]) -> str:
-        """Linha compacta para o terminal da demonstração (só ASCII)."""
+        """Linha compacta para o terminal, só com ASCII."""
         partes = [f"[{linha['horario'][11:23]}]", f"{linha['no']:<2}", f"{linha['acao']:<20}"]
         if linha["sequencia"] is not None:
             partes.append(f"seq={linha['sequencia']}")
