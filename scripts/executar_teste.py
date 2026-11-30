@@ -458,7 +458,12 @@ def construir_parser() -> argparse.ArgumentParser:
         prog="executar_teste.py",
         description="Executa um cenário de teste da rede PRN (T1 a T7).",
     )
-    parser.add_argument("teste", choices=sorted(CENARIOS), help="cenário a executar")
+    parser.add_argument(
+        "teste",
+        nargs="?",
+        choices=sorted(CENARIOS),
+        help="cenário a executar (omita com --listar)",
+    )
     parser.add_argument(
         "--raw",
         default=str(RAIZ / "data" / "raw"),
@@ -492,11 +497,14 @@ def construir_parser() -> argparse.ArgumentParser:
 
 def principal(argv: list[str] | None = None) -> int:
     """Ponto de entrada do orquestrador."""
-    opcoes = construir_parser().parse_args(argv)
+    parser = construir_parser()
+    opcoes = parser.parse_args(argv)
     if opcoes.listar:
         for teste, cenario in CENARIOS.items():
             print(f"{teste}: {cenario['descricao']}")
         return 0
+    if not opcoes.teste:
+        parser.error("informe o teste a executar (T1 a T7) ou use --listar")
     return executar(opcoes.teste, opcoes)
 
 
