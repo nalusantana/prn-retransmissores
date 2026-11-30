@@ -473,6 +473,16 @@ def escrever_resultados(dados: dict[str, dict[str, Any]], pasta: Path, sequencia
         "(primeiro salto antes do segundo) e pela ordem de registro em cada nó, o "
         "que preserva a ordem causal."
     )
+    partes.append(
+        "- Em T3, T4 e T5 a interrupção é aplicada 1 s depois do início da pausa "
+        "(espera do trânsito registrada em `execucao.json`), para que as mensagens já "
+        "enviadas terminem de ser processadas antes da falha."
+    )
+    partes.append(
+        "- Nenhum dos sete cenários gera `descarte_formato` nem `descarte_remetente`: "
+        "essa evidência vem de `python scripts/injetor.py`, que grava a execução em "
+        "`data/raw/injecao/` com o motivo de cada descarte conferido no log do nó."
+    )
     partes.append("")
 
     caminho.write_text("\n".join(partes), encoding="utf-8")

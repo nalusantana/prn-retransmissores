@@ -114,3 +114,5 @@ Reconstrução a partir dos logs dos seis nós: **S -> R1 -> R2 -> C  |  S -> R3
 - Nos testes T3, T4 e T5 a pausa do sensor e a interrupção dos nós são registradas no `execucao.json` e no log de cada nó (`interrupcao`).
 - A taxa de entrega cai apenas quando os dois caminhos são interrompidos (T5) ou quando o TTL é insuficiente (T6); uma falha isolada é absorvida pelo caminho que permanece.
 - Vários eventos de nós diferentes podem cair no mesmo tique do relógio do sistema. Na tabela de percurso o empate é desempatado pelo TTL decrescente (primeiro salto antes do segundo) e pela ordem de registro em cada nó, o que preserva a ordem causal.
+- Em T3, T4 e T5 a interrupção é aplicada 1 s depois do início da pausa (espera do trânsito registrada em `execucao.json`), para que as mensagens já enviadas terminem de ser processadas antes da falha.
+- Nenhum dos sete cenários gera `descarte_formato` nem `descarte_remetente`: essa evidência vem de `python scripts/injetor.py`, que grava a execução em `data/raw/injecao/` com o motivo de cada descarte conferido no log do nó.
