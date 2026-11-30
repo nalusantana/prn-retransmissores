@@ -38,7 +38,7 @@ prn-retransmissores/
 │   ├── percurso.py         # percurso de uma leitura (tabela Markdown)
 │   └── verificar.py        # suíte de testes automatizados
 ├── tests/                  # unittest: pacote, topologia e integração com sockets
-├── docs/                   # planejamento, topologia, protocolo e roteiro
+├── docs/                   # planejamento, protótipo, topologia, protocolo e roteiro
 ├── data/
 │   ├── raw/<TESTE>/<AAAAmmdd-HHMMSS>/   # logs, console, entregas.csv, execucao.json
 │   └── processed/                       # CSVs consolidados e tabela de resultados
@@ -390,7 +390,7 @@ do sensor e 60 envios na rede.
 - **Entrega:** 03/12/2026 — este repositório (a simulação). O relatório técnico é um
   entregável separado, de responsabilidade da Bruna, e não faz parte deste repositório.
 - **Documentação de apoio:** [`docs/planejamento.md`](docs/planejamento.md),
-  [`docs/topologia.md`](docs/topologia.md),
+  [`docs/prototipo.md`](docs/prototipo.md), [`docs/topologia.md`](docs/topologia.md),
   [`docs/protocolo.md`](docs/protocolo.md) e
   [`docs/roteiro_apresentacao.md`](docs/roteiro_apresentacao.md).
 
