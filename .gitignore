@@ -9,6 +9,13 @@ __pycache__/
 # stdout do lote de testes (os logs de cada execução são versionados)
 data/raw/lote.log
 
+# Pastas de conferência local. Os comandos de docs/prototipo.md escrevem em
+# data/raw/prototipo/, o exemplo de execução manual do README em data/raw/demo/
+# e data/_verificacao/ é descartável.
+data/raw/prototipo/
+data/raw/demo/
+data/_verificacao/
+
 # Sistema
 .DS_Store
 Thumbs.db

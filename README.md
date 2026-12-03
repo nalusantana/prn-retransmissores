@@ -10,11 +10,14 @@ Integrantes: Ana Luiza Maconi e Bruna Borges da Silva.
 
 ## Requisitos
 
-- Python 3.11 ou superior (desenvolvido e testado em 3.11.9).
-- Nenhuma dependência externa: apenas a biblioteca padrão (`socket`, `json`,
-  `csv`, `unittest`, `argparse`, `platform`, `random`). Veja `requirements.txt`.
+- Python 3.11 ou superior (desenvolvido e testado em 3.11.9, no Windows 11;
+  também roda em Linux — o encerramento ordenado usa `SIGTERM` em vez do
+  `CTRL_BREAK` do Windows).
+- Nenhuma dependência externa: só a biblioteca padrão do Python, sem nenhum
+  pacote de terceiros (`socket` para UDP, `json`, `csv`, `unittest`, `argparse`).
+  Veja [`requirements.txt`](requirements.txt).
 - Portas 9101 a 9106 livres em `127.0.0.1` (os testes automatizados usam
-  19101 a 19106 e não conflitam).
+  19101 a 19106 e não conflitam; `PRN_PORTA_BASE` desloca a faixa inteira).
 
 ## Instalação
 
@@ -24,7 +27,21 @@ cd prn-retransmissores
 python --version
 ```
 
-Não é preciso `pip install`.
+Não é preciso `pip install`. Todos os comandos deste README são executados a
+partir da raiz do repositório.
+
+## Verificação rápida (≈ 5 s)
+
+```bash
+python scripts/verificar.py
+```
+
+Esperado ao final: `Ran 35 tests` e `OK`. Os testes unitários provam o pacote, o
+TTL e o controle de duplicatas; os dois cenários de integração sobem processos
+reais em loopback nas portas 19101 a 19106, sem tocar em `data/`.
+
+A bateria completa dos sete cenários leva cerca de 5 minutos e está no item 2 de
+**Comandos**, adiante.
 
 ## Topologia e portas
 
@@ -102,7 +119,8 @@ python scripts/percurso.py --teste T2 --sequencia 5
 
 Gera em `data/processed/` o resumo por teste, os envios por nó, os descartes por
 motivo, as leituras consolidadas e a tabela de resultados com o percurso de uma
-leitura.
+leitura. Para cada teste a consolidação usa a execução **mais recente** em
+`data/raw/<TESTE>/`; para escolher outra, use `--execucao <pasta>`.
 
 ### 4. Pacotes inválidos (descarte por formato e por remetente)
 
@@ -117,6 +135,7 @@ controle positivo. Rode com a bateria parada — as portas são as mesmas.
 
 ```bash
 export PYTHONPATH=src          # Windows (PowerShell): $env:PYTHONPATH = "src"
+python -m prn_rede --help
 python -m prn_rede --no C  --execucao demo --pasta data/raw/demo
 python -m prn_rede --no R2 --execucao demo --pasta data/raw/demo
 python -m prn_rede --no R1 --execucao demo --pasta data/raw/demo
@@ -126,7 +145,9 @@ python -m prn_rede --no S  --execucao demo --pasta data/raw/demo --leituras 5
 ```
 
 Cada processo imprime um evento por linha no terminal e grava o mesmo evento em
-`data/raw/demo/logs/<no>.jsonl`. Encerre os receptores com `Ctrl+C`.
+`data/raw/demo/logs/<no>.jsonl`. Encerre os receptores com `Ctrl+C`. A pasta é
+reaproveitada: uma nova execução manual **acrescenta** linhas aos logs anteriores
+(para começar limpo, apague `data/raw/demo/` antes).
 
 ### 6. Testes automatizados
 
@@ -166,6 +187,44 @@ décima.
 | Leituras consolidadas | `data/processed/entregas_consolidadas.csv` |
 | Tabela de resultados e percurso | `data/processed/resultados.md` |
 | Injeção de pacotes inválidos | `data/raw/injecao/<execucao>/injecao.json` |
+
+Cada rodada cria uma pasta nova em `data/raw/`; `data/processed/` é sempre
+sobrescrita pela consolidação.
+
+## Reprodutibilidade
+
+O repositório já traz uma bateria completa de T1 a T7 em `data/raw/<TESTE>/` e a
+consolidação correspondente em `data/processed/`. Para refazer tudo do zero:
+
+```bash
+python scripts/executar_todos.py
+```
+
+O que se repete e o que varia entre execuções:
+
+- **Repete:** a temperatura, porque é gerada com semente fixa (`--semente 42`); e
+  todos os números da seção 10 do enunciado. No T2 o esperado é 10 leituras
+  únicas, 10 duplicatas, 40 encaminhamentos nos quatro retransmissores, 20 envios
+  do sensor e 60 envios na rede. `scripts/consolidar.py` recalcula esses valores
+  a partir dos logs e marca `confere` ou `divergente` em
+  `data/processed/resumo_testes.csv`.
+- **Varia:** horários, o nome da pasta da execução e a ordem de chegada das duas
+  cópias de uma leitura (o caminho superior e o inferior competem pelo
+  escalonamento do sistema operacional). Por isso o percurso é reconstruído com
+  desempate por TTL, e não pela ordem de escrita dos arquivos.
+
+O encerramento de um nó no fim do teste é ordenado (`CTRL_BREAK` no Windows,
+`SIGTERM` no Linux), o que mantém o evento `interrupcao` no log de cada nó.
+
+## Problemas comuns
+
+| Sintoma | Causa e solução |
+|---|---|
+| "endereço já em uso" ao subir um nó | as portas 9101 a 9106 estão ocupadas (bateria ou injetor ainda rodando). Encerre os processos ou desloque a faixa com a variável `PRN_PORTA_BASE` (por exemplo, 9301). |
+| `o nó R1 não registrou 'pronto'` | mesmo caso acima: a porta do nó está ocupada. O `console/<no>.out` da execução traz o erro exato. |
+| acentos aparecem trocados no terminal do Windows | é o code page do console. Rode `chcp 65001` antes, ou defina `PYTHONIOENCODING=utf-8`. Os arquivos gerados são sempre UTF-8. |
+| `No module named 'prn_rede'` | faltou `PYTHONPATH=src` ao chamar `python -m prn_rede` diretamente; os scripts em `scripts/` já configuram isso. |
+| `nenhuma execução encontrada em data/raw` | o `consolidar.py` só lê o que existe em `data/raw`. Rode antes `python scripts/executar_todos.py`. |
 
 ## Documentação
 
