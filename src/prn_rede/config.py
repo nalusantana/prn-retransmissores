@@ -64,8 +64,10 @@ CAMINHOS = (
 )
 
 # --- parâmetros do protocolo ------------------------------------------------
-TTL_INICIAL = 3  # TTL antes do primeiro envio (campo do pacote no sensor)
-TTL_SAIDA_SENSOR = 2  # a cópia que sai do sensor já perde um salto
+# TTL do pacote montado no sensor. A cópia que sai do sensor perde um salto
+# (sai com ``TTL_INICIAL - 1``), como pede a seção 5 do enunciado; por isso o T6
+# (TTL inicial 2) faz as cópias chegarem a R2 e R4 com TTL 0.
+TTL_INICIAL = 3
 INTERVALO_LEITURA = 2.0  # segundos entre leituras consecutivas
 TEMPERATURA_MINIMA = 24.0  # °C — faixa da leitura fictícia
 TEMPERATURA_MAXIMA = 32.0  # °C

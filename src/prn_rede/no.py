@@ -287,9 +287,16 @@ class No:
             self._tratar(bruto, endereco)
 
     def _tratar(self, bruto: bytes, endereco: tuple[str, int]) -> None:
-        """Identifica o remetente, valida o pacote e aplica a regra do papel."""
-        _, porta_origem = endereco
+        """Identifica o remetente, valida o pacote e aplica a regra do papel.
+
+        O remetente de cada salto é identificado pelo endereço **e** pela porta
+        de origem do datagrama, como pede o enunciado: uma porta conhecida vinda
+        de outro endereço não é aceita como se fosse um nó da topologia.
+        """
+        endereco_origem, porta_origem = endereco
         remetente = config.NOS_POR_PORTA.get(porta_origem)
+        if remetente is not None and endereco_origem != config.ENDERECO:
+            remetente = None
         rotulo = remetente or f"desconhecido:{porta_origem}"
 
         dados, motivo = pacote.validar_pacote(bruto)
