@@ -374,7 +374,9 @@ def salvar_execucao(
             "python": platform.python_version(),
             "sistema": f"{platform.system()} {platform.release()}",
             "maquina": platform.machine(),
-            "executavel": sys.executable,
+            # Só o nome do interpretador: o caminho absoluto varia por máquina e
+            # não acrescenta nada a um registro que vai para o repositório.
+            "executavel": Path(sys.executable).name,
         },
     }
     caminho = pasta / "execucao.json"

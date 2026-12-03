@@ -84,6 +84,6 @@
     "python": "3.11.9",
     "sistema": "Windows 10",
     "maquina": "AMD64",
-    "executavel": "C:\\Users\\Ana\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
+    "executavel": "python.exe"
   }
 }
