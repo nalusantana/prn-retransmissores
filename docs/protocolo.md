@@ -153,7 +153,7 @@ empatavam e a reconstrução do percurso perdia a ordem causal.
 
 `python scripts/percurso.py --teste T2 --sequencia 5` filtra o identificador
 `(S, 5)` em todos os logs da execução, ordena por horário e imprime a linha do
-tempo. O caminho observado é montado a partir das arestas dos `encaminhamento`
-(e dos envios aceitos pelo sensor), o que mostra os dois ramos quando os dois
-caminhos estão ativos:
+tempo. O caminho observado é montado a partir das arestas deduzidas dos eventos
+`recepcao` (remetente do salto → nó que recebeu) e `encaminhamento` (nó →
+próximo), o que mostra os dois ramos quando os dois caminhos estão ativos:
 `S → R1 → R2 → C  |  S → R3 → R4 → C`.

@@ -22,8 +22,8 @@ Os trechos de log citados abaixo foram copiados das execuções versionadas em
 
 **Peça entregue.** O pacote é um objeto JSON com os cinco campos do enunciado; a
 montagem, a validação e a serialização estão em `src/prn_rede/pacote.py`
-(commit `48591b7`), e o envio/recepção em UDP, com o remetente identificado pela
-porta de origem do datagrama, está em `src/prn_rede/no.py` (commit `b6700a3`).
+(commit `9bfb34e`), e o envio/recepção em UDP, com o remetente identificado pela
+porta de origem do datagrama, está em `src/prn_rede/no.py` (commit `673ef2c`).
 
 **Prova.** `tests/test_pacote.py` tem 20 casos: ida e volta da serialização,
 campo ausente, `ttl` fracionário, `ttl` booleano, `ttl` negativo, destino
@@ -41,9 +41,9 @@ processos reais e confere o que chegou.
 ## Marco 2 — o caminho de três saltos
 
 **Peça entregue.** A vizinhança permitida está em `VIZINHOS`
-(`src/prn_rede/config.py`, commit `44329ff`) e `config.proximo()` devolve o
+(`src/prn_rede/config.py`, commit `972a08f`) e `config.proximo()` devolve o
 próximo nó. O retransmissor recebe, valida, reduz o TTL em uma unidade e envia
-(`_tratar_retransmissor`, commit `b6700a3`); o coletor entrega
+(`_tratar_retransmissor`, commit `673ef2c`); o coletor entrega
 (`_tratar_coletor`, mesmo commit).
 
 **Prova.** `tests/test_integracao.py::TestCaminhoUnico` afirma três saltos, uma
@@ -65,11 +65,11 @@ mesma regra sem socket.
 ## Marco 3 — o segundo caminho e a deduplicação
 
 **Peça entregue.** `R3` e `R4` entram na mesma tabela de vizinhança (commit
-`44329ff`), formando o caminho `S → R3 → R4 → C` sem nenhum nó em comum com o
+`972a08f`), formando o caminho `S → R3 → R4 → C` sem nenhum nó em comum com o
 superior. O controle de duplicatas aparece duas vezes: no retransmissor
 (`Identificadores` + `decidir_repassagem`, que marca o identificador só depois de
-o socket aceitar o envio — commit `48591b7`) e no coletor, que salva a primeira
-cópia válida e registra as demais como duplicata (commit `b6700a3`).
+o socket aceitar o envio — commit `9bfb34e`) e no coletor, que salva a primeira
+cópia válida e registra as demais como duplicata (commit `673ef2c`).
 
 **Prova.** `tests/test_topologia.py::TestDoisCaminhos` simula os dois caminhos com
 um conjunto de identificadores por nó e exige uma entrega e uma duplicata;
@@ -95,10 +95,10 @@ repetição:
 **Peça entregue.** TTL inicial 3 e cópia de saída com 2 (`config.TTL_INICIAL`,
 `pacote.copia_com_ttl`); TTL zero é descarte por limite de saltos e TTL negativo é
 pacote inválido (`pacote.validar_pacote` e `decidir_repassagem`, commit
-`48591b7`). A lista de remetentes aceitos é derivada de `VIZINHOS`
-(`config.REMETENTES`, commit `44329ff`) e é checada antes do formato no
+`9bfb34e`). A lista de remetentes aceitos é derivada de `VIZINHOS`
+(`config.REMETENTES`, commit `972a08f`) e é checada antes do formato no
 retransmissor e depois do formato no coletor. Todos os descartes têm ação e motivo
-próprios (`config.ACOES_DESCARTE`). O `scripts/injetor.py` (commit `a861d81`)
+próprios (`config.ACOES_DESCARTE`). O `scripts/injetor.py` (commit `1336ea6`)
 fecha a lacuna de evidência, porque os cenários T1–T7 só usam tráfego legítimo.
 
 **Prova.** `tests/test_pacote.py::TestRepassagem` (TTL zero, duplicata com
@@ -123,12 +123,12 @@ Injeção — formato e remetente:
 ## Marco 5 — testes e números
 
 **Peça entregue.** Orquestração dos sete cenários com pausa, falha e espera do
-trânsito (`scripts/executar_teste.py`, commits `49ecf08` e `847e39e`;
+trânsito (`scripts/executar_teste.py`, commits `611d25d` e `63797ca`;
 `scripts/executar_todos.py`); consolidação com tabela esperado × observado,
 envios por nó, descartes por motivo e reconstrução de percurso
-(`scripts/consolidar.py` e `scripts/percurso.py`, commit `5c170c6`); suíte de 35
-testes com `scripts/verificar.py` (commit `3089918`); execuções versionadas
-(commit `6e64cc7`).
+(`scripts/consolidar.py` e `scripts/percurso.py`, commit `56ebaf1`); suíte de 35
+testes com `scripts/verificar.py` (commit `ff430aa`); execuções versionadas
+(commit `59d5c5d`).
 
 **Prova.** `data/processed/resumo_testes.csv` traz uma linha por teste com a
 coluna `situacao`; as sete estão em `confere`. `data/processed/resultados.md`
@@ -180,7 +180,7 @@ ordem que ficou no histórico é a de leitura do código. O que garante a
 equivalência com a sequência sugerida é o cruzamento acima: cada passo tem o
 commit que o introduziu, o teste que o prova e a linha de log que o demonstra.
 
-A primeira versão funcional produziu cerca de 3 mil linhas entre código, scripts e
-testes, e o repositório fechou com 781 linhas de documentação (README e os cinco
-documentos de `docs/`) e 104 arquivos de dados (logs, CSVs e metadados de
+A primeira versão funcional produziu cerca de 3,7 mil linhas entre código, scripts
+e testes, e o repositório fechou com 768 linhas de documentação (README e os
+quatro documentos de `docs/`) e 104 arquivos de dados (logs, CSVs e metadados de
 execução); a bateria completa roda em 4,1 min e a suíte de testes em cerca de 5 s.

@@ -117,7 +117,7 @@ pasta própria, e a sequência recomeça em 1.
 | Validação | segundo caminho, deduplicação, TTL, validação de remetente e bateria T1–T7 | concluído |
 | Entrega | repositório publicado em 03/12/2026 | pendente |
 
-## 9 Decisões técnicas e justificativa
+## 8 Decisões técnicas e justificativa
 
 | Decisão | Por quê |
 |---|---|
@@ -129,7 +129,7 @@ pasta própria, e a sequência recomeça em 1.
 | Horário com microssegundos e desempate por TTL | em loopback um salto leva menos de um milissegundo; sem isso a reconstrução do percurso perde a ordem causal |
 | Pacote Python chamado `prn_rede` | `PRN` é nome de dispositivo reservado no Windows e o Git não abre arquivos nessa pasta |
 
-## 10 Riscos e mitigação
+## 9 Riscos e mitigação
 
 | Risco | Mitigação |
 |---|---|
